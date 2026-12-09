@@ -61,6 +61,41 @@ public class Loader {
     return subMatrix[n][remCapacity];
   }
 
+  /**
+   * Returns the boxes that should be loaded based on
+   * the knapsack algorithm and the matrix it made.
+   * Requires backtracking through the matrix. This
+   * method also gives the boxes in the relative order
+   * they appeared in from the original ArrayList.
+   */
+  public ArrayList<String> getBoxesToLoad() {
+    load(boxes.size(), capacity);
+    ArrayList<String> boxesToLoad = new ArrayList<String>();
+    int n = boxes.size();
+    int remCapacity = capacity;
+    while (n > 0 && remCapacity > 0) { // once we reach the "end" (a base case) then stop
+      int curValue = subMatrix[n][remCapacity];
+      int valueToCompare = subMatrix[n - 1][remCapacity]; // the value right before the current
+      if (valueToCompare != curValue) { // if the value changes we took the current item
+        Box boxToAdd = boxes.get(n - 1);
+        boxesToLoad.add(boxToAdd.getId());
+        n--; // go to the previous Box
+        remCapacity -= boxToAdd.getVolume(); // since we took the item we need to subtract it's weight
+      }
+      else {
+        n--; // if the value didn't change we "skipped" it, so just go to the next box and don't add the current one
+      }
+    }
+    // boxesToLoad currently has the boxes in reverse order relative to the list they were originally in
+    // so reversing it would likely be ideal.
+    ArrayList<String> reverse = new ArrayList<String>();
+    for (int i = boxesToLoad.size() - 1; i >= 0; i--) {
+      reverse.add(boxesToLoad.get(i));
+    }
+    boxesToLoad = reverse;
+    return boxesToLoad;
+  }
+
   public ArrayList<Box> getBoxes() {
     return boxes;
   }

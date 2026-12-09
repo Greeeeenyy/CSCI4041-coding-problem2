@@ -27,6 +27,18 @@ public class Box{
     return id;
   }
 
+  public void setValue(int value){
+    this.value = value;
+  }
+
+  public void setVolume(int volume){
+    this.volume = volume;
+  }
+
+  public void setId(String id){
+    this.id = id;
+  }
+
   /**
    * Overriding equals method for testing.
    */

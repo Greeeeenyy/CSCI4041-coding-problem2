@@ -5,37 +5,37 @@
  * and an ID to determine which box is which if they somehow have the same
  * value and space.
  */
-public class Box{
+public class Box {
 
   private int value;
   private int volume;
   private String id;
 
-  public Box(int value, int volume, String id){
+  public Box(int value, int volume, String id) {
     this.value = value;
     this.volume = volume;
     this.id = id;
   }
 
-  public int getValue(){
+  public int getValue() {
     return value;
   }
-  public int getVolume(){
+  public int getVolume() {
     return volume;
   }
-  public String getId(){
+  public String getId() {
     return id;
   }
 
-  public void setValue(int value){
+  public void setValue(int value) {
     this.value = value;
   }
 
-  public void setVolume(int volume){
+  public void setVolume(int volume) {
     this.volume = volume;
   }
 
-  public void setId(String id){
+  public void setId(String id) {
     this.id = id;
   }
 
@@ -43,8 +43,8 @@ public class Box{
    * Overriding equals method for testing.
    */
   @Override
-  public boolean equals(Object box){
-    if (box instanceof Box){
+  public boolean equals(Object box) {
+    if (box instanceof Box) {
       Box equalsBox =  (Box) box; // Turning the Object into a Box
       return equalsBox.value == this.value && equalsBox.volume == this.volume && equalsBox.id == this.id;
     }
